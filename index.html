@@ -5396,17 +5396,22 @@ function printProfitLoss(){
 function report(title,selector){return reportSubPage(title,title,`Generate a formatted ${title.toLowerCase()} for the selected period.`,selector)}
 function summary(){return reportSubPage("Stock / Item Report","Stock Summary","Current stock quantity and value summary.","Item")}
 function partyDetails(){
-  // Party Details is now Cloud-first: open the authenticated Production Party list
-  // directly in this page; there is no separate workspace hand-off or LocalStorage form.
-  setTimeout(()=>{try{window.mviappsOpenCloudPartyWorkspace?.();}catch(e){console.error('Party Cloud workspace could not open:',e);}},0);
   return `
   <div class="page-head">
     <div>
-      <h2>Party Management</h2>
-      <p>Customers and Suppliers saved directly to your authenticated Production Cloud business.</p>
+      <h2>Party Details</h2>
+      <p>Manage customer and supplier records for Multi Vision Inc.</p>
     </div>
   </div>
-  <div id="mviappsPartyCloudMount"></div>`;
+  <section class="panel" style="padding:22px;border:1px solid #bfdbfe;background:#f8fbff">
+    <div style="display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div>
+        <h3 style="margin:0 0 6px;color:#1e3a8a">Party Management</h3>
+        <p style="margin:0;color:#475569">Create and manage Customers, Suppliers and their opening balances in the Production workspace.</p>
+      </div>
+      <button type="button" class="btn primary" onclick="mviappsOpenCloudPartyWorkspace()">Open Party Workspace</button>
+    </div>
+  </section>`;
 }
 function mviappsRequireStaffPermission(module,action){
   const identity=window.mviappsProductionCloud?.getIdentity?.();
@@ -11361,7 +11366,7 @@ window.mviappsLoadProductionPartyReadOnly=run;
 </script>
 
 <script id="mviapps-production-party-cloud-workspace-v7">
-/* Production Cloud Party workflow. Party Management page uses this Cloud-only workspace; legacy local handlers remain unused. */
+/* Isolated opt-in Cloud Party workflow. Existing local Party handlers/storage are intentionally untouched. */
 (function(){
  'use strict';
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -11381,11 +11386,9 @@ window.mviappsLoadProductionPartyReadOnly=run;
  function permission(action){const ident=window.mviappsProductionCloud?.getIdentity?.();if(ident?.mode==='staff'&&window.mviappsProductionCloud?.hasStaffPermission?.('parties',action)!==true)throw new Error('Staff permission denied: parties.'+action);}
  function open(){
   document.getElementById('mviappsPartyCloudModal')?.remove();
-  const mount=document.getElementById('mviappsPartyCloudMount')||document.getElementById('content');
-  if(!mount)throw new Error('Party Management page container is unavailable.');
-  const ov=document.createElement('div');ov.id='mviappsPartyCloudModal';ov.style.cssText='width:100%;margin:0 0 18px';
+  const ov=document.createElement('div');ov.id='mviappsPartyCloudModal';ov.style.cssText='position:fixed;inset:0;z-index:100600;background:rgba(15,23,42,.62);display:flex;align-items:center;justify-content:center;padding:14px';
   ov.innerHTML=`<style>
-   #mviappsPartyCloudModal .mpc-shell{background:#fff;color:#172033;border:1px solid #e2e8f0;border-radius:14px;width:100%;max-height:none;overflow:visible;padding:clamp(14px,2vw,22px);box-shadow:0 3px 14px #0f172a0a}
+   #mviappsPartyCloudModal .mpc-shell{background:#f8fafc;color:#172033;border-radius:18px;width:min(1120px,98vw);max-height:94vh;overflow:auto;padding:clamp(14px,2.2vw,24px);box-shadow:0 24px 70px #0005}
    #mviappsPartyCloudModal .mpc-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid #e2e8f0}
    #mviappsPartyCloudModal .mpc-kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin-bottom:4px}
    #mviappsPartyCloudModal .mpc-status{padding:10px 12px;margin:12px 0 8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;color:#1e40af}
@@ -11404,10 +11407,10 @@ window.mviappsLoadProductionPartyReadOnly=run;
    #mviappsPartyCloudModal .mpc-table th,#mviappsPartyCloudModal .mpc-table td{padding:11px 12px;border-bottom:1px solid #e2e8f0;vertical-align:middle}
    #mviappsPartyCloudModal .mpc-table tr:last-child td{border-bottom:0}
    #mviappsPartyCloudModal .mpc-note{font-size:12px;color:#64748b;line-height:1.5;margin:13px 0 0}
-   @media(max-width:760px){#mviappsPartyCloudModal .mpc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#mviappsPartyCloudModal .mpc-shell{width:100%;max-height:none;border-radius:12px}}
+   @media(max-width:760px){#mviappsPartyCloudModal .mpc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#mviappsPartyCloudModal .mpc-shell{width:100%;max-height:96vh;border-radius:14px}}
    @media(max-width:480px){#mviappsPartyCloudModal .mpc-grid{grid-template-columns:1fr}#mviappsPartyCloudModal .mpc-wide{grid-column:auto}#mviappsPartyCloudModal .mpc-head{align-items:flex-start}}
-  </style><section class="mpc-shell"><header class="mpc-head"><div><div class="mpc-kicker">Production Cloud · Parties</div><h2 style="margin:0;font-size:22px">Party Management</h2><p style="margin:5px 0 0;color:#64748b;font-size:13px">Manage Parties for the authenticated Production business.</p></div><button type="button" class="btn secondary" id="mpcClose">Close</button></header><div id="mpcStatus" class="mpc-status" role="status">Loading Production Party records…</div><div id="mpcPending" class="mpc-pending">Checking pending Party saves…</div><div class="mpc-actions"><button type="button" class="btn secondary" id="mpcRefresh">↻ Refresh Party List</button><button type="button" class="btn primary" id="mpcNew">＋ Add Party</button></div><div id="mpcForm" class="mpc-form" hidden><h3 id="mpcFormTitle" style="margin:0 0 15px;font-size:17px">Add Party</h3><div class="mpc-grid"><label class="mpc-field">Party Name *<input id="mpcName" maxlength="160" autocomplete="organization"></label><label class="mpc-field">Party Type<select id="mpcType"><option>Customer</option><option>Supplier</option><option>Both</option></select></label><label class="mpc-field">Mobile<input id="mpcMobile" inputmode="tel" autocomplete="tel"></label><label class="mpc-field">Email<input id="mpcEmail" type="email" autocomplete="email"></label><label class="mpc-field">GSTIN<input id="mpcGstin" autocapitalize="characters"></label><label class="mpc-field">PAN<input id="mpcPan" autocapitalize="characters"></label><label class="mpc-field">City<input id="mpcCity"></label><label class="mpc-field">State<input id="mpcState"></label><label class="mpc-field">PIN<input id="mpcPin" inputmode="numeric" maxlength="6"></label><label class="mpc-field">Opening Balance<input id="mpcOpening" inputmode="decimal" value="0"></label><label class="mpc-field">Opening Date (DD/MM/YYYY)<input id="mpcOpeningDate" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off"></label><label class="mpc-field">Credit Limit<input id="mpcLimit" inputmode="decimal"></label><label class="mpc-field">Balance Type<select id="mpcBalanceType"><option>Debit</option><option>Credit</option></select></label><label class="mpc-field mpc-wide">Address<textarea id="mpcAddress" rows="2" autocomplete="street-address"></textarea></label><label class="mpc-field mpc-wide">Terms<input id="mpcTerms"></label></div><div class="mpc-form-actions"><button type="button" class="btn primary" id="mpcSave">Save Party</button><button type="button" class="btn secondary" id="mpcCancel">Cancel</button></div></div><div id="mpcList"></div><p class="mpc-note">Party records are saved in Production Cloud. Changes are protected against outdated edits, and Parties with linked transactions cannot be deleted.</p></section>`;
-  mount.appendChild(ov);
+  </style><section class="mpc-shell"><header class="mpc-head"><div><div class="mpc-kicker">Production Cloud · Parties</div><h2 style="margin:0;font-size:22px">Party Management</h2><p style="margin:5px 0 0;color:#64748b;font-size:13px">Manage Parties for the authenticated Production business.</p></div><button type="button" class="btn secondary" id="mpcClose">Close</button></header><div id="mpcStatus" class="mpc-status" role="status">Loading Production Party records…</div><div id="mpcPending" class="mpc-pending">Checking pending Party saves…</div><div class="mpc-actions"><button type="button" class="btn secondary" id="mpcRefresh">↻ Refresh Party List</button><button type="button" class="btn primary" id="mpcNew">＋ Add Party</button></div><div id="mpcForm" class="mpc-form" hidden><h3 id="mpcFormTitle" style="margin:0 0 15px;font-size:17px">Add Party</h3><div class="mpc-grid"><label class="mpc-field">Party Name *<input id="mpcName" maxlength="160" autocomplete="organization"></label><label class="mpc-field">Party Type<select id="mpcType"><option>Customer</option><option>Supplier</option><option>Both</option></select></label><label class="mpc-field">Mobile<input id="mpcMobile" inputmode="tel" autocomplete="tel"></label><label class="mpc-field">Email<input id="mpcEmail" type="email" autocomplete="email"></label><label class="mpc-field">GSTIN<input id="mpcGstin" autocapitalize="characters"></label><label class="mpc-field">PAN<input id="mpcPan" autocapitalize="characters"></label><label class="mpc-field">City<input id="mpcCity"></label><label class="mpc-field">State<input id="mpcState"></label><label class="mpc-field">PIN<input id="mpcPin" inputmode="numeric" maxlength="6"></label><label class="mpc-field">Opening Balance<input id="mpcOpening" inputmode="decimal" value="0"></label><label class="mpc-field">Opening Date (DD/MM/YYYY)<input id="mpcOpeningDate" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off"></label><label class="mpc-field">Credit Limit<input id="mpcLimit" inputmode="decimal"></label><label class="mpc-field">Balance Type<select id="mpcBalanceType"><option>Debit</option><option>Credit</option></select></label><label class="mpc-field mpc-wide">Address<textarea id="mpcAddress" rows="2" autocomplete="street-address"></textarea></label><label class="mpc-field mpc-wide">Terms<input id="mpcTerms"></label></div><div class="mpc-form-actions"><button type="button" class="btn primary" id="mpcSave">Save Party</button><button type="button" class="btn secondary" id="mpcCancel">Cancel</button></div></div><div id="mpcList"></div><p class="mpc-note">Party changes are protected against stale edits. Parties with linked transactions cannot be deleted. If a save response is interrupted, use the exact-request retry shown above; do not create the same Party again.</p></section>`;
+  document.body.appendChild(ov);
   const $=id=>ov.querySelector('#'+id);$('mpcClose').onclick=()=>ov.remove();$('mpcCancel').onclick=()=>{$('mpcForm').hidden=true;editingId=null;draftId=null;};$('mpcRefresh').onclick=refresh;const partyIdentity=window.mviappsProductionCloud?.getIdentity?.();const canCreateParty=partyIdentity?.mode!=='staff'||window.mviappsProductionCloud?.hasStaffPermission?.('parties','create')===true;$('mpcNew').hidden=!canCreateParty;$('mpcNew').style.display=canCreateParty?'':'none';$('mpcNew').onclick=()=>{try{permission('create');draftId=null;form(null);}catch(e){$('mpcForm').hidden=true;say(e?.message||String(e),true);}};$('mpcSave').onclick=save;renderPendingCreates();
   refresh().catch(()=>{});
  }
