@@ -1877,85 +1877,7 @@ body.appearance-compact .card,body.appearance-compact .panel{padding:16px}
 }
 </style>
 
-<style id="mviapps-stage11-151-purchase-responsive">
-/* Purchase Invoice only: contain its wide item grid within the available viewport.
-   The item table remains horizontally scrollable so no columns or actions are removed. */
-main:has(#purchaseInvoiceItems) .topbar {
-  width:100%; max-width:100%; min-width:0; box-sizing:border-box;
-  overflow-x:auto; overflow-y:hidden;
-}
-main:has(#purchaseInvoiceItems) .content {
-  width:100%; max-width:100%; min-width:0; box-sizing:border-box;
-}
-#content:has(#purchaseInvoiceItems) .invoice-layout {
-  width:100%; max-width:100%; min-width:0;
-  grid-template-columns:minmax(0,1fr) !important;
-  box-sizing:border-box;
-}
-#content:has(#purchaseInvoiceItems) .invoice-layout > div:first-child,
-#content:has(#purchaseInvoiceItems) .invoice-panel,
-#content:has(#purchaseInvoiceItems) .invoice-section,
-#content:has(#purchaseInvoiceItems) .invoice-grid,
-#content:has(#purchaseInvoiceItems) .field {
-  min-width:0; max-width:100%; box-sizing:border-box;
-}
-#content:has(#purchaseInvoiceItems) .invoice-table {
-  display:block; width:100%; max-width:100%; min-width:0;
-  overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch;
-  overscroll-behavior-x:contain;
-}
-#content:has(#purchaseInvoiceItems) .invoice-table table {
-  width:max-content; min-width:1180px; max-width:none;
-}
-#content:has(#purchaseInvoiceItems) .page-head {
-  min-width:0; max-width:100%; flex-wrap:wrap; box-sizing:border-box;
-}
-#content:has(#purchaseInvoiceItems) .invoice-actions {
-  min-width:0; max-width:100%; flex-wrap:wrap; box-sizing:border-box;
-}
-#content:has(#purchaseInvoiceItems) .invoice-grid {
-  grid-template-columns:repeat(2,minmax(0,1fr));
-}
-#content:has(#purchaseInvoiceItems) .sale-add-item-bar {
-  min-width:0; max-width:100%; flex-wrap:wrap;
-}
-@media (max-width:700px) {
-  /* The app keeps a 210px navigation rail on phones; size this page's main
-     column to the remaining viewport instead of letting its content widen it. */
-  /* Compact the persistent navigation rail only while the Purchase form is open,
-     retaining readable navigation labels and leaving other pages untouched. */
-  body:has(#purchaseInvoiceItems) .sidebar {
-    width:110px !important; padding:12px 7px !important; box-sizing:border-box;
-  }
-  body:has(#purchaseInvoiceItems) .sidebar .brand {font-size:18px;padding:4px 5px 12px;}
-  body:has(#purchaseInvoiceItems) .sidebar .brand small {font-size:9px;line-height:1.2;}
-  body:has(#purchaseInvoiceItems) .sidebar .nav button {
-    font-size:10px !important; line-height:1.2; padding:8px 4px !important;
-    white-space:normal; overflow-wrap:anywhere;
-  }
-  body:has(#purchaseInvoiceItems) .sidebar .nav-icon {
-    display:grid; margin:0 auto 4px; width:25px; height:25px;
-  }
-  body:has(#purchaseInvoiceItems) .sidebar .group>button {display:block;text-align:center;}
-  body:has(#purchaseInvoiceItems) .sidebar .group>button .chev {display:none;}
-  body:has(#purchaseInvoiceItems) .sidebar .sub {padding-left:0;}
-  body:has(#purchaseInvoiceItems) .sidebar .sub button {font-size:9px !important;}
-  main:has(#purchaseInvoiceItems) {
-    width:calc(100vw - 110px) !important;
-    max-width:calc(100vw - 110px) !important;
-    min-width:0 !important;
-    margin-left:110px !important;
-    box-sizing:border-box;
-  }
-  #content:has(#purchaseInvoiceItems) .invoice-panel {padding:13px;}
-  #content:has(#purchaseInvoiceItems) .invoice-section {padding:12px;}
-  #content:has(#purchaseInvoiceItems) .invoice-grid {grid-template-columns:minmax(0,1fr);}
-  #content:has(#purchaseInvoiceItems) .page-head {align-items:flex-start;}
-  #content:has(#purchaseInvoiceItems) .invoice-actions {justify-content:flex-start;}
-  #content:has(#purchaseInvoiceItems) .sale-add-item-bar {align-items:stretch;}
-  #content:has(#purchaseInvoiceItems) .sale-add-item-bar > button {align-self:flex-start;}
-}
-</style>
+
 </head>
 <body>
 <div class="app">
@@ -12711,7 +12633,7 @@ window.mviappsLoadProductionPartyReadOnly=run;
  function writePending(rows){if(!Array.isArray(rows)||rows.length>20)throw new Error('Pending Purchase retry queue is full. No request was sent.');localStorage.setItem(pendingKey,JSON.stringify(rows));}
  function putPending(entry){const all=readPending().filter(x=>!(x.businessId===entry.businessId&&x.mutationId===entry.mutationId));all.push(entry);writePending(all);}
  function clearPending(mutationId){writePending(readPending().filter(x=>x.mutationId!==mutationId));}
- function say(message,bad=false){const host=$('mviPurchaseCloudStatus');if(host){host.textContent=message;host.style.color=bad?'#b91c1c':'#475569';host.style.background=bad?'#fef2f2':'#eff6ff';host.style.borderColor=bad?'#fecaca':'#bfdbfe';}}
+ function say(message,bad=false){const host=$('mviPurchaseCloudStatus');if(host){host.textContent=message;host.style.color=bad?'#b91c1c':'#475569';host.style.background=bad?'#fef2f2':'#eff6ff';host.style.borderColor=bad?'#fecaca':'#bfdbfe';host.style.display=bad?'block':'none';}}
  function activePartyType(x){return ['supplier','both'].includes(String(x?.type||x?.partyType||'').trim().toLowerCase());}
  function accountHeadId(x){return String(x?.account_head_id||x?.id||x?.record?.id||'').trim();}
  async function loadMasters(force=false){
@@ -12752,7 +12674,7 @@ window.mviappsLoadProductionPartyReadOnly=run;
  }
  function injectStatus(){
   const head=document.querySelector('#content .page-head');if(!head)return;
-  if(!$('mviPurchaseCloudStatus')){const box=document.createElement('div');box.id='mviPurchaseCloudStatus';box.setAttribute('role','status');box.style.cssText='margin:10px 0;padding:9px 12px;border:1px solid #bfdbfe;border-radius:8px;background:#eff6ff;color:#475569;font-size:12px';box.textContent='Loading Supplier, Item, Bank and Account Head details…';head.insertAdjacentElement('afterend',box);}
+  if(!$('mviPurchaseCloudStatus')){const box=document.createElement('div');box.id='mviPurchaseCloudStatus';box.setAttribute('role','status');box.style.cssText='display:none;margin:10px 0;padding:9px 12px;border:1px solid #bfdbfe;border-radius:8px;background:#eff6ff;color:#475569;font-size:12px';box.textContent='Loading Supplier, Item, Bank and Account Head details…';head.insertAdjacentElement('afterend',box);}
   let pending=[];try{pending=readPending().filter(x=>x.businessId===activeBusinessId());}catch(e){say(e?.message||String(e),true);return;}
   if(pending.length&&!$('mviPurchaseRetryPending')){const btn=document.createElement('button');btn.id='mviPurchaseRetryPending';btn.type='button';btn.className='btn secondary';btn.textContent='Retry Pending Purchase Save';btn.style.margin='8px 0';btn.onclick=()=>retryPending(pending[pending.length-1]);$('mviPurchaseCloudStatus')?.insertAdjacentElement('afterend',btn);}
  }
