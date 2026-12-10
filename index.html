@@ -12866,6 +12866,66 @@ window.mviappsLoadProductionPartyReadOnly=run;
 })();
 </script>
 
+
+<script id="mviapps-stage160-cash-cloud-integration">
+/* Stage 11.160: preserve the Ver 4.5 Cash screen; read balance and transactions from the authenticated Cloud Accounting Journal. */
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const isoDate=d=>String(d||'').slice(0,10);
+ const fmt=paise=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format((Number(paise)||0)/100);
+ function identity(){const c=window.mviappsProductionCloud;const i=c?.getIdentity?.();if(!i?.business?.id)throw new Error('Authenticated business is unavailable. Please sign in again.');return {cloud:c,businessId:String(i.business.id)};}
+ function removeDiagnosticButtons(){
+  document.querySelectorAll('[data-stage27-cloud-preview],[data-cashbank-journal-ui]').forEach(x=>x.remove());
+  document.querySelectorAll('#content .page-head button').forEach(b=>{const t=(b.textContent||'').trim();if(/Preview Cloud Data|Cloud Cash\/Bank Journal|Production Cloud/i.test(t))b.remove();});
+ }
+ function cashRowsFromJournal(journal,from,to){
+  if(!journal||journal.readOnly!==true||!Array.isArray(journal.lines)||!journal.totals)throw new Error('Cloud Accounting Journal returned an incomplete response.');
+  const grouped=new Map();
+  for(const line of journal.lines){
+   if(String(line.account_type)!=='cash')continue;
+   const date=isoDate(line.posting_date);if(date<from||date>to)continue;
+   const key=String(line.entry_id||'');if(!key)continue;
+   const current=grouped.get(key)||{date,amount:0,type:String(line.source_type||'Journal'),description:String(line.memo||line.description||line.source_type||'Cash transaction'),entryId:key};
+   current.amount+=Number(line.debit_paise||0)-Number(line.credit_paise||0);
+   if(line.memo)current.description=String(line.memo);
+   grouped.set(key,current);
+  }
+  return [...grouped.values()].sort((a,b)=>b.date.localeCompare(a.date)||b.entryId.localeCompare(a.entryId));
+ }
+ async function refreshCashFromCloud(){
+  const rows=$('cashTransactionRows');if(!rows)return;
+  removeDiagnosticButtons();
+  rows.innerHTML='<tr><td colspan="4" class="empty">Loading cash transactions…</td></tr>';
+  try{
+   const {cloud}=identity();if(typeof cloud.accountingJournalRequest!=='function')throw new Error('Cloud Accounting Journal service is unavailable.');
+   const fy=typeof getFinancialYearBounds==='function'?getFinancialYearBounds(getActiveFinancialYear()):{};
+   const from=/^\d{4}-\d{2}-\d{2}$/.test(String(fy?.from||''))?fy.from:'0000-01-01';
+   const to=/^\d{4}-\d{2}-\d{2}$/.test(String(fy?.to||''))?fy.to:'9999-12-31';
+   const journal=await cloud.accountingJournalRequest('/business/data/accounting-journal?from='+encodeURIComponent(from)+'&to='+encodeURIComponent(to),{method:'GET'});
+   const balance=Number(journal?.totals?.cash||0);
+   const card=document.querySelector('#content .cash-balance-card .cash-card-value');if(card)card.textContent=fmt(balance);
+   const tx=cashRowsFromJournal(journal,from,to);
+   rows.innerHTML=tx.length?tx.map(x=>`<tr><td>${window.escapeHtml?escapeHtml(x.type):String(x.type).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</td><td>${window.escapeHtml?escapeHtml(x.description):String(x.description).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</td><td>${x.date.split('-').reverse().join('/')}</td><td class="num" style="color:${x.amount>=0?'#08a87c':'#ef4444'}">${x.amount>=0?'':'−'}${fmt(Math.abs(x.amount))}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">No cash transactions found.</td></tr>';
+   const note=document.querySelector('#content .cash-page-grid .cash-balance-card .cash-card-note');if(note)note.textContent='Current balance from Accounting Journal';
+  }catch(e){
+   rows.innerHTML='<tr><td colspan="4" class="empty">Cash transactions could not be loaded. '+String(e?.message||e).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</td></tr>';
+   const card=document.querySelector('#content .cash-balance-card .cash-card-value');if(card)card.textContent='—';
+   const note=document.querySelector('#content .cash-page-grid .cash-balance-card .cash-card-note');if(note)note.textContent='Cloud balance unavailable';
+  }
+ }
+ // Keep the existing Ver 4.5 Adjust Cash dialog, but prevent its old LocalStorage-only save path.
+ window.saveCashAdjustment=function(){alert('Cash adjustment is not available yet. The Cloud Accounting Journal currently supports opening balances and Cash/Bank transfers; a dedicated atomic Cash Adjustment posting workflow is required. No local or Cloud balance has been changed.');};
+ const originalShow=window.show;
+ if(typeof originalShow==='function'&&!originalShow.__stage160CashCloud){
+  const wrapped=function(id,btn){const result=originalShow.apply(this,arguments);if(id==='cash')setTimeout(()=>{removeDiagnosticButtons();refreshCashFromCloud();},0);return result;};
+  wrapped.__stage160CashCloud=true;window.show=wrapped;
+ }
+ document.addEventListener('DOMContentLoaded',()=>{if((window._mviappsCurrentPage||'')==='cash'){removeDiagnosticButtons();refreshCashFromCloud();}});
+ window.mviappsRefreshCashFromCloud=refreshCashFromCloud;
+})();
+</script>
+
 </body></html>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{ try{mviappsBindBankModeSelector();}catch(e){} });
