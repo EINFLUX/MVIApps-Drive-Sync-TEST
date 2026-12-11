@@ -12987,6 +12987,74 @@ window.mviappsLoadProductionPartyReadOnly=run;
 })();
 </script>
 
+
+<script id="mviapps-stage-11-178-payment-out-bank-dropdown-fix">
+/* Stage 11.178: Payment-Out reuses the authenticated Bank Accounts collection,
+   matching the proven Payment-In dropdown behavior. Read-only master lookup. */
+(function(){
+ 'use strict';
+ const pending=new WeakMap();
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function isPaymentOutPage(){
+  const root=document.getElementById('content');
+  if(!root||!root.querySelector('#accountBank,#accountMode'))return false;
+  const h=root.querySelector('.page-head h1,h1');
+  return String(h?.textContent||'').trim().toLowerCase()==='payment-out';
+ }
+ async function loadPaymentOutBanks(force=false){
+  if(!isPaymentOutPage())return;
+  const mode=document.getElementById('accountMode');
+  const wrap=document.getElementById('accountBankWrap');
+  const select=document.getElementById('accountBank');
+  if(!mode||!wrap||!select)return;
+  const modeValue=String(mode.value||'').trim().toLowerCase();
+  const needsBank=modeValue!==''&&modeValue!=='cash'&&modeValue!=='credit';
+  wrap.style.display=needsBank?'':'none';
+  if(!needsBank)return;
+  if(pending.has(select)){await pending.get(select);return;}
+  if(!force&&select.dataset.mviPaymentOutBankState==='loaded')return;
+  const task=(async()=>{
+   const bridge=window.mviappsCloudBusinessData;
+   if(!bridge||typeof bridge.readAll!=='function')throw new Error('Bank account service is unavailable.');
+   const result=await bridge.readAll('bankAccounts',{pageSize:100,maxPages:100});
+   if(result?.complete!==true)throw new Error('Bank account list is incomplete.');
+   const rows=(Array.isArray(result.records)?result.records:[]).map(row=>{
+    const r=row?.record||{};const id=String(row?.id??r.id??'').trim();
+    if(!id||r.archivedAt||r.deletedAt||r.deleted_at)return null;
+    const name=String(r.accountName||r.name||r.bankName||r.accountHolderName||r.accountHolder||r.institution||r.bank||id).trim();
+    return {id,name:name||'Bank Account'};
+   }).filter(Boolean);
+   const selected=String(select.value||'');
+   select.innerHTML='<option value="">Select Bank Account</option>'+rows.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+   if(!rows.length)select.innerHTML='<option value="">No bank account added</option>';
+   if(rows.some(x=>x.id===selected))select.value=selected;
+   select.dataset.mviPaymentOutBankState='loaded';
+  })();
+  pending.set(select,task);
+  try{await task;}catch(e){select.innerHTML='<option value="">Bank accounts unavailable</option>';select.dataset.mviPaymentOutBankState='failed';console.warn('[MVIApps] Payment-Out bank list could not be loaded:',e);}
+  finally{pending.delete(select);}
+ }
+ const oldToggle=window.mviappsToggleBankAccount;
+ window.mviappsToggleBankAccount=function(modeId,groupId,selectId){
+  const result=oldToggle?.apply(this,arguments);
+  if(modeId==='accountMode'&&groupId==='accountBankWrap'&&selectId==='accountBank'&&isPaymentOutPage()){
+   const select=document.getElementById('accountBank');if(select?.dataset.mviPaymentOutBankState==='failed')delete select.dataset.mviPaymentOutBankState;
+   loadPaymentOutBanks(true);
+  }
+  return result;
+ };
+ function observe(){
+  const root=document.getElementById('content');if(!root)return;
+  const scan=()=>{if(!isPaymentOutPage())return;const mode=document.getElementById('accountMode');if(mode&&String(mode.value||'').toLowerCase()!=='cash'&&String(mode.value||'').toLowerCase()!=='credit')loadPaymentOutBanks();};
+  new MutationObserver(scan).observe(root,{childList:true,subtree:true});
+  root.addEventListener('change',e=>{if(e.target?.id==='accountMode')loadPaymentOutBanks(true);});
+  scan();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',observe,{once:true});else observe();
+ window.mviappsRefreshPaymentOutBankAccounts=()=>loadPaymentOutBanks(true);
+})();
+</script>
+
 </body></html>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{ try{mviappsBindBankModeSelector();}catch(e){} });
