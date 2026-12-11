@@ -10779,8 +10779,8 @@ html.mviapps-trial-locked #mviappsLoginOverlay{visibility:hidden!important;point
  };
  function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  function attach(page){
-  // Bank Accounts keeps the Ver 4.5 page header; no diagnostic Cloud button here.
-  if(page==='bank-accounts')return;
+  // Ver 4.5 Expenses screen: keep the page header clean; internal read-only preview is not a user-facing action.
+  if(page==='bank-accounts'||page==='expenses')return;
   const defs=PAGE_COLLECTIONS[page];if(!defs)return;
   const head=document.querySelector('#content .page-head');if(!head||head.querySelector('[data-stage27-cloud-preview]'))return;
   const btn=document.createElement('button');btn.type='button';btn.className='btn secondary';btn.textContent='Preview Cloud Data';btn.setAttribute('data-stage27-cloud-preview','1');btn.style.marginLeft='10px';
