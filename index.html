@@ -12934,7 +12934,8 @@ window.mviappsLoadProductionPartyReadOnly=run;
    alert('Sales Invoice saved successfully.');window._editingSaleId=null;await render();window.show('sale-invoices');
   }catch(e){alert(e?.message||'Sales Invoice save is not yet confirmed. Retry Save to resend the same request safely.');}
  };
- window.viewSaleInvoice=function(id){
+ window.viewSaleInvoice=async function(id){
+  try{await loadMasters();}catch(e){alert(e?.message||'Item and Godown details could not be loaded. Please refresh and try again.');return;}
   const x=window.getSaleInvoice(id);if(!x)return;
   const lines=(x.items||[]).map(it=>{
    const qty=Number(it.qty)||0,rate=Number(it.rate)||0,discount=Number(it.discount)||0,gst=Number(it.gst)||0;
