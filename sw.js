@@ -1,0 +1,6 @@
+/* MVIApps PWA Stage PWA-03: network-first navigation; no business/API caching. */
+const CACHE_NAME='mviapps-pwa-shell-v3';
+const SHELL=['/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png'];
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mviapps-pwa-shell-')&&k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener('fetch',event=>{const req=event.request;const url=new URL(req.url);if(req.method!=='GET'||url.origin!==self.location.origin)return;if(url.pathname.startsWith('/api/')||url.pathname.includes('/business/'))return;if(req.mode==='navigate'){event.respondWith(fetch(req).catch(()=>new Response('<!doctype html><meta name=\"viewport\" content=\"width=device-width\"><title>MVIApps offline</title><body style=\"font-family:Arial;padding:24px\"><h2>Connection required</h2><p>MVIApps needs an internet connection to load business data safely. Please reconnect and try again.</p></body>',{headers:{'Content-Type':'text/html; charset=utf-8'}})));return;}if(SHELL.includes(url.pathname)){event.respondWith(caches.match(req).then(hit=>hit||fetch(req)));}});
