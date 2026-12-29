@@ -2287,6 +2287,63 @@ body.mviapps-sidebar-hidden .main{margin-left:0}
  .mvi-sale-single-page .mvi-sale-mobile-bottom-actions{bottom:4px!important}
 }
 </style>
+
+<style id="mvi-sales-invoice-pos-mobile-v2">
+#content #mviSaleInvoiceFullscreen .mvi-sale-mobile-add-actions,#content #mviSaleInvoiceFullscreen .mvi-sale-mobile-bottom-actions{display:none}
+@media(max-width:1000px){
+ #content #mviSaleInvoiceFullscreen{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;padding:0 0 82px!important;overflow:visible!important}
+ #content #mviSaleInvoiceFullscreen>.page-head{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;margin:0 0 8px!important;padding:10px 12px!important;background:#0b2948!important;color:#fff!important;border-radius:0 0 14px 14px!important}
+ #content #mviSaleInvoiceFullscreen>.page-head h1{font-size:19px!important;color:#fff!important;margin:0!important}
+ #content #mviSaleInvoiceFullscreen>.page-head p{display:none!important}
+ #content #mviSaleInvoiceFullscreen>.page-head .invoice-actions{display:none!important}
+ #content #mviSaleInvoiceFullscreen .invoice-layout{display:flex!important;flex-direction:column!important;gap:9px!important;width:100%!important;min-width:0!important;padding:9px!important}
+ #content #mviSaleInvoiceFullscreen .invoice-layout>div{display:contents!important}
+ #content #mviSaleInvoiceFullscreen .invoice-panel{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0 0 9px!important;padding:12px!important;border:1px solid #dbe4ef!important;border-radius:13px!important;background:#fff!important;box-shadow:0 2px 9px rgba(20,40,70,.04)!important}
+ #content #mviSaleInvoiceFullscreen .invoice-section h3,#content #mviSaleInvoiceFullscreen .invoice-summary h3{font-size:14px!important;margin:0 0 10px!important}
+ #content #mviSaleInvoiceFullscreen .invoice-layout>div>.invoice-section:first-child .invoice-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important}
+ #content #mviSaleInvoiceFullscreen .invoice-layout>div>.invoice-section:first-child .field{min-width:0!important}
+ #content #mviSaleInvoiceFullscreen .invoice-layout>div>.invoice-section:first-child .field:nth-of-type(1){order:1}
+ #content #mviSaleInvoiceFullscreen .invoice-layout>div>.invoice-section:first-child .field:nth-of-type(2){order:2}
+ #content #mviSaleInvoiceFullscreen .invoice-layout>div>.invoice-section:first-child .field:nth-of-type(3){grid-column:1/-1!important;order:3}
+ #content #mviSaleInvoiceFullscreen .mvi-sale-mobile-subheading{display:block!important;grid-column:1/-1!important;order:4!important;margin:7px 0 0!important;padding-top:9px!important;border-top:1px solid #edf0f4!important}
+ #content #mviSaleInvoiceFullscreen .invoice-layout>div>.invoice-section:first-child .field:nth-of-type(n+4){order:5}
+ #content #mviSaleInvoiceFullscreen .invoice-layout>div>.invoice-section:first-child label{display:block!important;font-size:11px!important;margin-bottom:4px!important;color:#526176!important}
+ #content #mviSaleInvoiceFullscreen .invoice-layout>div>.invoice-section:first-child input,#content #mviSaleInvoiceFullscreen .invoice-layout>div>.invoice-section:first-child select{width:100%!important;min-width:0!important;min-height:42px!important;font-size:13px!important}
+ #content #mviSaleInvoiceFullscreen .mvi-sale-mobile-add-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:0 0 10px!important}
+ #content #mviSaleInvoiceFullscreen .mvi-sale-mobile-add-actions button{min-height:78px!important;border-radius:13px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border:1px solid #d3deef!important;font-weight:700!important}
+ #content #mviSaleInvoiceFullscreen .mvi-sale-mobile-add-actions button span{font-size:25px!important}
+ #content #mviSaleInvoiceFullscreen .mvi-sale-scan{background:#1453a4!important;color:#fff!important}
+ #content #mviSaleInvoiceFullscreen .mvi-sale-search{background:#e7efff!important;color:#18345e!important}
+ #content #mviSaleInvoiceFullscreen .invoice-table{overflow:visible!important;border:0!important;background:transparent!important}
+ #content #mviSaleInvoiceFullscreen .invoice-table table{display:block!important;width:100%!important;min-width:0!important}
+ #content #mviSaleInvoiceFullscreen .invoice-table thead{display:none!important}
+ #content #mviSaleInvoiceFullscreen #saleInvoiceItems{display:block!important}
+ #content #mviSaleInvoiceFullscreen #saleInvoiceItems tr{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;padding:11px!important;margin:0 0 8px!important;background:#fff!important;border:1px solid #dbe4ef!important;border-radius:11px!important}
+ #content #mviSaleInvoiceFullscreen #saleInvoiceItems tr td{display:block!important;min-width:0!important;border:0!important;padding:0!important;font-size:12px!important}
+ #content #mviSaleInvoiceFullscreen #saleInvoiceItems tr td:first-child{grid-column:1/-1!important;font-weight:700!important;font-size:14px!important}
+ #content #mviSaleInvoiceFullscreen #saleInvoiceItems tr td:nth-child(n+2)::before{display:block!important;font-size:10px!important;font-weight:700!important;color:#64748b!important;margin-bottom:4px!important}
+ #content #mviSaleInvoiceFullscreen #saleInvoiceItems tr td:nth-child(2)::before{content:"Godown"}
+ #content #mviSaleInvoiceFullscreen #saleInvoiceItems tr td:nth-child(3)::before{content:"Available Qty"}
+ #content #mviSaleInvoiceFullscreen #saleInvoiceItems tr td:nth-child(4)::before{content:"Sale Qty"}
+ #content #mviSaleInvoiceFullscreen #saleInvoiceItems tr td:nth-child(5)::before{content:"Unit"}
+ #content #mviSaleInvoiceFullscreen #saleInvoiceItems tr td:nth-child(6)::before{content:"Rate"}
+ #content #mviSaleInvoiceFullscreen #saleInvoiceItems tr td:nth-child(7)::before{content:"Discount %"}
+ #content #mviSaleInvoiceFullscreen #saleInvoiceItems tr td:nth-child(8)::before{content:"GST %"}
+ #content #mviSaleInvoiceFullscreen #saleInvoiceItems tr td:nth-child(9)::before{content:"Amount"}
+ #content #mviSaleInvoiceFullscreen #saleInvoiceItems input,#content #mviSaleInvoiceFullscreen #saleInvoiceItems select{width:100%!important;min-width:0!important;min-height:40px!important;box-sizing:border-box!important;font-size:12px!important;padding:8px!important}
+ #content #mviSaleInvoiceFullscreen .sale-add-item-bar{display:none!important}
+ #content #mviSaleInvoiceFullscreen .invoice-summary{order:3!important;position:static!important;margin-top:0!important}
+ #content #mviSaleInvoiceFullscreen .invoice-summary .invoice-total{display:flex!important;justify-content:space-between!important;gap:8px!important;padding:5px 0!important;font-size:12px!important}
+ #content #mviSaleInvoiceFullscreen .invoice-summary .invoice-grand{border-top:1px solid #e5e7eb!important;margin-top:5px!important;padding-top:10px!important;font-size:17px!important;font-weight:800!important}
+ #content #mviSaleInvoiceFullscreen .invoice-layout>div>.invoice-section:last-child{order:4!important}
+ #content #mviSaleInvoiceFullscreen .invoice-layout>div>.invoice-section:last-child textarea{width:100%!important;min-height:72px!important}
+ #content #mviSaleInvoiceFullscreen .mvi-sale-mobile-bottom-actions{display:grid!important;grid-template-columns:2fr 1fr!important;gap:8px!important;position:sticky!important;bottom:6px!important;z-index:100!important;padding:8px!important;margin:10px 9px 0!important;background:rgba(255,255,255,.98)!important;border:1px solid #dce3eb!important;border-radius:12px!important;box-shadow:0 4px 18px rgba(15,23,42,.16)!important}
+ #content #mviSaleInvoiceFullscreen .mvi-sale-mobile-bottom-actions button{min-height:48px!important;border:0!important;border-radius:9px!important;font-weight:750!important;font-size:13px!important}
+ #content #mviSaleInvoiceFullscreen .mvi-sale-mobile-bottom-actions button:first-child{background:#087a3b!important;color:#fff!important}
+ #content #mviSaleInvoiceFullscreen .mvi-sale-mobile-bottom-actions button:last-child{background:#e8eef5!important;color:#26384b!important}
+}
+@media(max-width:390px){#content #mviSaleInvoiceFullscreen .invoice-layout>div>.invoice-section:first-child .invoice-grid{grid-template-columns:1fr!important}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -6991,82 +7048,7 @@ function invoice(type){
   const parties=JSON.parse(localStorage.getItem('mviapps_parties')||'[]');
   const items=JSON.parse(localStorage.getItem('mviapps_items')||'[]');
   const partyOpts=parties.length?parties.map(x=>`<option value="${escapeHtml(x.id||x.name)}">${escapeHtml(x.name||'Unnamed Party')}</option>`).join(''):'<option value="">No party added</option>';
-  return `<div class="mvi-sale-single-page"><style id="mvi-sales-invoice-mobile-runtime">
-.mvi-sale-single-page .mvi-sale-mobile-subheading,.mvi-sale-single-page .mvi-sale-mobile-add-actions,.mvi-sale-single-page .mvi-sale-mobile-bottom-actions{display:none}
-@media(max-width:1000px){
- .mvi-sale-single-page{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow-x:clip!important;padding-bottom:76px!important}
- .mvi-sale-single-page *{box-sizing:border-box!important;min-width:0}
- .mvi-sale-single-page>.page-head{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0 0 8px!important}
- .mvi-sale-single-page>.page-head h1{font-size:20px!important;margin:0!important}
- .mvi-sale-single-page>.page-head p{display:none!important}
- .mvi-sale-single-page>.page-head .invoice-actions{display:none!important}
- .mvi-sale-single-page .invoice-layout{width:100%!important;max-width:100%!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:9px!important}
- .mvi-sale-single-page .invoice-layout>div{display:contents!important}
- .mvi-sale-single-page .invoice-panel{max-width:100%!important;min-width:0!important;width:100%!important;box-sizing:border-box!important;margin:0 0 9px!important;padding:12px!important;border:1px solid #dce3eb!important;border-radius:13px!important;background:#fff!important}
- .mvi-sale-single-page .invoice-section h3,.mvi-sale-single-page .invoice-summary h3{font-size:14px!important;margin:0 0 10px!important}
- .mvi-sale-single-page .invoice-layout>div>.invoice-section:first-child .invoice-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important}
- .mvi-sale-single-page .invoice-layout>div>.invoice-section:first-child .field{min-width:0!important}
- .mvi-sale-single-page .invoice-layout>div>.invoice-section:first-child .field:nth-of-type(1){order:1}
- .mvi-sale-single-page .invoice-layout>div>.invoice-section:first-child .field:nth-of-type(2){order:2}
- .mvi-sale-single-page .invoice-layout>div>.invoice-section:first-child .field:nth-of-type(3){grid-column:1/-1!important;order:3}
- .mvi-sale-single-page .invoice-layout>div>.invoice-section:first-child .mvi-sale-mobile-subheading{display:block!important;grid-column:1/-1!important;margin:7px 0 0!important;padding-top:9px!important;border-top:1px solid #edf0f4!important;order:4}
- .mvi-sale-single-page .invoice-layout>div>.invoice-section:first-child .field:nth-of-type(4){order:5}
- .mvi-sale-single-page .invoice-layout>div>.invoice-section:first-child .field:nth-of-type(5){order:6}
- .mvi-sale-single-page .invoice-layout>div>.invoice-section:first-child .field:nth-of-type(6){order:7}
- .mvi-sale-single-page .invoice-layout>div>.invoice-section:first-child label{display:block!important;font-size:11px!important;margin-bottom:4px!important;color:#526176!important}
- .mvi-sale-single-page .invoice-layout>div>.invoice-section:first-child input,.mvi-sale-single-page .invoice-layout>div>.invoice-section:first-child select{width:100%!important;min-width:0!important;min-height:42px!important;box-sizing:border-box!important;font-size:13px!important}
- .mvi-sale-single-page .invoice-layout>div>.invoice-section:nth-child(2){order:2!important}
- .mvi-sale-single-page .invoice-layout>div>.invoice-section:nth-child(2) .mvi-sale-mobile-add-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:8px 0 11px!important}
- .mvi-sale-single-page .mvi-sale-mobile-add-actions button{min-height:74px!important;border-radius:12px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border:1px solid #d3deef!important}
- .mvi-sale-single-page .mvi-sale-mobile-add-actions button span{font-size:24px!important;line-height:1.1!important}
- .mvi-sale-single-page .mvi-sale-mobile-add-actions button b{font-size:13px!important}
- .mvi-sale-single-page .mvi-sale-mobile-add-actions button small{font-size:10px!important;font-weight:400!important}
- .mvi-sale-single-page .mvi-sale-scan{background:#1453a4!important;color:#fff!important}
- .mvi-sale-single-page .mvi-sale-search{background:#e7efff!important;color:#18345e!important}
- .mvi-sale-single-page .invoice-table{overflow:visible!important;border:0!important;background:transparent!important}
- .mvi-sale-single-page .invoice-table table{display:block!important;width:100%!important;min-width:0!important}
- .mvi-sale-single-page .invoice-table thead{display:none!important}
- .mvi-sale-single-page #saleInvoiceItems{display:block!important}
- .mvi-sale-single-page #saleInvoiceItems tr{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;padding:11px!important;margin:0 0 8px!important;background:#fff!important;border:1px solid #dbe4ef!important;border-radius:11px!important}
- .mvi-sale-single-page #saleInvoiceItems tr td{display:block!important;min-width:0!important;border:0!important;padding:0!important;font-size:12px!important}
- .mvi-sale-single-page #saleInvoiceItems tr td:first-child{grid-column:1/-1!important;font-weight:700!important;font-size:14px!important}
- .mvi-sale-single-page #saleInvoiceItems tr td:nth-child(2)::before{content:"Godown";display:block;font-size:10px;font-weight:700;color:#64748b;margin-bottom:4px}
- .mvi-sale-single-page #saleInvoiceItems tr td:nth-child(3)::before{content:"Available Qty";display:block;font-size:10px;font-weight:700;color:#64748b;margin-bottom:4px}
- .mvi-sale-single-page #saleInvoiceItems tr td:nth-child(4)::before{content:"Sale Qty";display:block;font-size:10px;font-weight:700;color:#64748b;margin-bottom:4px}
- .mvi-sale-single-page #saleInvoiceItems tr td:nth-child(5)::before{content:"Unit";display:block;font-size:10px;font-weight:700;color:#64748b;margin-bottom:4px}
- .mvi-sale-single-page #saleInvoiceItems tr td:nth-child(6)::before{content:"Rate";display:block;font-size:10px;font-weight:700;color:#64748b;margin-bottom:4px}
- .mvi-sale-single-page #saleInvoiceItems tr td:nth-child(7)::before{content:"Discount %";display:block;font-size:10px;font-weight:700;color:#64748b;margin-bottom:4px}
- .mvi-sale-single-page #saleInvoiceItems tr td:nth-child(8)::before{content:"GST %";display:block;font-size:10px;font-weight:700;color:#64748b;margin-bottom:4px}
- .mvi-sale-single-page #saleInvoiceItems tr td:nth-child(9)::before{content:"Amount";display:block;font-size:10px;font-weight:700;color:#64748b;margin-bottom:4px}
- .mvi-sale-single-page #saleInvoiceItems input,.mvi-sale-single-page #saleInvoiceItems select{width:100%!important;min-width:0!important;min-height:40px!important;box-sizing:border-box!important}
- .mvi-sale-single-page .sale-add-item-bar{display:none!important}
- .mvi-sale-single-page .invoice-summary{order:3!important;position:static!important;top:auto!important}
- .mvi-sale-single-page .invoice-summary .invoice-total{display:flex!important;justify-content:space-between!important;gap:8px!important;padding:5px 0!important;font-size:12px!important}
- .mvi-sale-single-page .invoice-summary .invoice-grand{border-top:1px solid #e5e7eb!important;margin-top:5px!important;padding-top:10px!important;font-size:17px!important;font-weight:800!important}
- .mvi-sale-single-page .invoice-layout>div>.invoice-section:last-child{order:4!important}
- .mvi-sale-single-page .invoice-layout>div>.invoice-section:last-child textarea{width:100%!important;box-sizing:border-box!important;min-height:72px!important}
- .mvi-sale-single-page .mvi-sale-mobile-bottom-actions{display:grid!important;grid-template-columns:2fr 1fr!important;gap:8px!important;position:sticky!important;bottom:6px!important;z-index:20!important;padding:8px!important;margin:10px -4px 0!important;background:rgba(255,255,255,.97)!important;border:1px solid #dce3eb!important;border-radius:12px!important;box-shadow:0 4px 18px rgba(15,23,42,.12)!important}
- .mvi-sale-single-page .mvi-sale-mobile-bottom-actions button{min-height:46px!important;border:0!important;border-radius:9px!important;font-weight:750!important;font-size:13px!important}
- .mvi-sale-single-page .mvi-sale-mobile-bottom-actions button:first-child{background:#087a3b!important;color:#fff!important}
- .mvi-sale-single-page .mvi-sale-mobile-bottom-actions button:last-child{background:#e8eef5!important;color:#26384b!important}
- #mviSaleCameraOverlay{position:fixed;inset:0;z-index:99999;background:rgba(8,20,35,.82);display:flex;align-items:center;justify-content:center;padding:16px}
- #mviSaleCameraOverlay .mvi-pos-camera-card{width:min(100%,480px);background:#fff;border-radius:14px;padding:14px}
- #mviSaleCameraOverlay video{width:100%;max-height:55vh;object-fit:cover;background:#111;border-radius:10px}
-}
-
-@media(max-width:1000px){
- .mvi-sale-single-page .invoice-grid{grid-template-columns:1fr 1fr!important}
- .mvi-sale-single-page .invoice-panel{overflow:visible!important}
- .mvi-sale-single-page .invoice-section:nth-of-type(2) .invoice-table{max-width:100%!important}
- .mvi-sale-single-page #saleInvoiceItems tr td select,
- .mvi-sale-single-page #saleInvoiceItems tr td input{font-size:12px!important;padding:8px!important}
- .mvi-sale-single-page .invoice-summary{margin-bottom:10px!important}
-}
-@media(max-width:480px){
- .mvi-sale-single-page .invoice-grid{grid-template-columns:1fr!important}
- .mvi-sale-single-page .mvi-sale-mobile-bottom-actions{bottom:4px!important}
-}
-</style><div class="page-head"><div><h1>Sales Invoice</h1><p>Create a clean sales invoice with customer, items, tax and payment details.</p></div><div class="invoice-actions"><button class="btn secondary" onclick="clearSaleInvoice()">Clear</button><button class="btn" onclick="saveSaleInvoice()">Save Invoice</button><button class="btn" onclick="window.print()">Print</button></div></div>
+  return `<div id="mviSaleInvoiceFullscreen" class="mvi-sale-single-page"><div class="page-head"><div><h1>Sales Invoice</h1><p>Create a clean sales invoice with customer, items, tax and payment details.</p></div><div class="invoice-actions"><button class="btn secondary" onclick="clearSaleInvoice()">Clear</button><button class="btn" onclick="saveSaleInvoice()">Save Invoice</button><button class="btn" onclick="window.print()">Print</button></div></div>
   <div class="invoice-layout"><div>
   <div class="invoice-panel invoice-section"><h3>Invoice Information</h3><div class="invoice-grid">
   <div class="field"><label>Customer *</label><select id="saleCustomer"><option value="">Select Customer</option>${partyOpts}</select></div>
